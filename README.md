@@ -2,8 +2,7 @@
 
 A chess project with a Windows WPF app, a browser client, and a shared C#/.NET 10
 server. Play against a custom-built bot, share a local board on Windows, or play
-online with a friend across Windows and browser clients. The Tournament UI
-uses a charcoal gradient, restrained brass accents, and a traditional move scoresheet.
+online with a friend across Windows and browser clients.
 
 | Start a game | Play against the bot |
 | --- | --- |
