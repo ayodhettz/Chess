@@ -153,6 +153,8 @@ The `Windows build and tests` check is required before merging into `main`.
 
 The [public hosting guide](docs/public-hosting.md) explains the current Vercel +
 Cloudflare Tunnel + PC setup and optional Render Free Docker deployment.
+For complete local, Windows, browser, and public multiplayer instructions, see the
+[runbook](docs/runbook.md).
 Render requested a payment card on the owner's account, so it is not the current
 backend. Hosting files are already on main; there is no hosting PR prerequisite.
 The public web game requires its backend to remain online.
