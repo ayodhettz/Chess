@@ -15,7 +15,6 @@ The original foundation follows [OttoBotCode's chess tutorial](https://www.youtu
 Web and Windows support computer games with Easy, Medium, and Hard search budgets,
 private online rooms, and cancellable random matchmaking. Public deployment must
 update both frontend and backend before new features are available to visitors.
-New Figma explorations remain design drafts, not the implemented interface.
 
 [Crazyhouse](docs/crazyhouse.md) is available in Windows local/computer play and
 cross-platform online games, including browser bots and random matchmaking.
@@ -121,32 +120,6 @@ saves and PGN, and WPF interactions such as automatic replies, suggestions, paus
 undo/redo, setup navigation, bundled fonts, and layout at smaller window sizes.
 Server tests additionally exercise actual SignalR clients, seat credentials, room
 isolation, authoritative moves, reconnects, expiry, and request limits.
-
-## Validation and delivery
-
-Pull requests to `main` and pushes to `main` run the GitHub Actions workflow:
-
-1. Restore and build the solution on Windows.
-2. Run all test projects in the solution and upload TRX results when available.
-3. Publish and upload `Chess-win-x64.zip` as a workflow artifact.
-
-The ZIP contains a self-contained Windows x64 build, so players do not need to install .NET.
-Extract the full archive and run `ChessUI.exe`.
-
-To publish a GitHub Release after merging and checking CI, tag a commit on `main`:
-
-```powershell
-git switch main
-git pull --ff-only
-git tag v0.1.0
-git push origin v0.1.0
-```
-
-The tag workflow builds and validates the application before publishing the ZIP and
-generated release notes. Tags outside `main` are rejected. No signing credentials are configured.
-Use a new version tag for each release.
-
-The `Windows build and tests` check is required before merging into `main`.
 
 ## Public hosting
 
