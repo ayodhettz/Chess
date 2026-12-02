@@ -2,6 +2,16 @@ using Chess.Contracts;
 using Chess.Server;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("VercelFrontend", policy =>
+    {
+        policy.WithOrigins("https://ayodhettz-chess.vercel.app")
+              .AllowAnyHeader()
+              .AllowAnyMethod()
+              .AllowCredentials();
+    });
+});
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddOptions<RoomLimits>().BindConfiguration("Rooms")
     .Validate(limits => limits.MaxRooms is > 0 and <= 10000 && limits.MaxConnections is > 0 and <= 10000 &&
@@ -29,6 +39,7 @@ app.Use(async (context, next) =>
     }
     await next(context);
 });
+app.UseCors("VercelFrontend");
 app.Use(async (context, next) =>
 {
     context.Response.Headers.ContentSecurityPolicy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' ws: wss:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'";

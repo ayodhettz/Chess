@@ -13,7 +13,8 @@ let selected = null, orientation = null, revision = -1, inGame = false;
 const observedGames = new Set(), shownResults = new Set();
 let storage;
 try { storage = window.sessionStorage; } catch { storage = {getItem:()=>null,setItem:()=>{throw Error();},removeItem:()=>{}}; }
-const hub = new signalR.HubConnectionBuilder().withUrl('/hubs/game')
+const hub = new signalR.HubConnectionBuilder()
+  .withUrl('https://touched-exp-fans-attempted.trycloudflare.com/hubs/game')
   .withAutomaticReconnect([0,2000,5000,10000]).configureLogging(signalR.LogLevel.None).build();
 const session = new GameSession(hub, storage, message => { if (message && !['Connecting…','Reconnecting…'].includes(message)) notice(message); render(); });
 function notice(message) { $('notice').textContent = message; $('notice').hidden = !message; }
