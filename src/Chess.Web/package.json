@@ -10,5 +10,5 @@
     "test:e2e": "playwright test"
   },
   "dependencies": { "@microsoft/signalr": "11.0.0" },
-  "devDependencies": { "@playwright/test": "1.65.1" }
+  "devDependencies": { "@playwright/test": "1.66.1" }
 }
